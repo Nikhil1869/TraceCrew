@@ -1,0 +1,1759 @@
+{
+  "id": "7d8f1ca4cdd2481db3a3ea333ea94cc3",
+  "incident": "database",
+  "scenario": "bad-work",
+  "logs": [
+    "12:00:00 INFO auth health check passed",
+    "12:00:01 INFO checkout request received",
+    "12:00:02 ERROR checkout SQL pool exhausted on checkout",
+    "12:00:03 INFO monitor heartbeat ok",
+    "12:00:04 ERROR checkout no idle database connections available",
+    "12:00:05 ERROR checkout SQL pool exhausted on checkout"
+  ],
+  "status": "completed",
+  "assignment": null,
+  "report": {
+    "services": [
+      "checkout"
+    ],
+    "evidence": [
+      {
+        "line": 3,
+        "time": "12:00:02",
+        "service": "checkout",
+        "message": "SQL pool exhausted on checkout"
+      },
+      {
+        "line": 5,
+        "time": "12:00:04",
+        "service": "checkout",
+        "message": "no idle database connections available"
+      },
+      {
+        "line": 6,
+        "time": "12:00:05",
+        "service": "checkout",
+        "message": "SQL pool exhausted on checkout"
+      }
+    ],
+    "diagnosis": {
+      "category": "database",
+      "confidence": 0.99898,
+      "runner_up": "memory",
+      "log_odds_by_term": {
+        "checkout": 0.644,
+        "connections": 1.05,
+        "database": 1.338,
+        "exhausted": 0.357,
+        "idle": 0.644,
+        "no": 0.644,
+        "pool": 1.561,
+        "sql": 1.05
+      }
+    },
+    "runbook": {
+      "reference": "DB-01 / Connection exhaustion",
+      "checks": [
+        "Compare checked-out connections and waiters with the configured pool limit.",
+        "Inspect long transactions and missing release paths before changing capacity."
+      ],
+      "confirm": "Waiters rise while idle connections approach zero."
+    },
+    "mode": "advisory only"
+  },
+  "attempts": [
+    {
+      "actor": "ash",
+      "subject": "ash",
+      "action": "Signed an incorrect diagnosis",
+      "actor_before": 50,
+      "actor_after": 50,
+      "validation": "signature verified, work rejected",
+      "reason": "Diagnosis conflicts with independent evidence {'database': ['connections', 'database', 'pool', 'sql']}",
+      "before": 50,
+      "after": 50,
+      "recovery": "Reassigned to atlas",
+      "final_status": "completed"
+    }
+  ],
+  "replays": [
+    {
+      "agent": "ash",
+      "previous_reputation": 50,
+      "updated_reputation": 50,
+      "before": {
+        "stage": "analyse",
+        "specialty": "database",
+        "candidates": [
+          {
+            "agent": "ash",
+            "reputation": 50,
+            "bonus": 12,
+            "failure_cost": 0,
+            "reasons": [],
+            "score": 62
+          },
+          {
+            "agent": "atlas",
+            "reputation": 50,
+            "bonus": 12,
+            "failure_cost": 0,
+            "reasons": [],
+            "score": 62
+          },
+          {
+            "agent": "birch",
+            "reputation": 50,
+            "bonus": 0,
+            "failure_cost": 0,
+            "reasons": [],
+            "score": 50
+          },
+          {
+            "agent": "cirrus",
+            "reputation": 50,
+            "bonus": 0,
+            "failure_cost": 0,
+            "reasons": [],
+            "score": 50
+          },
+          {
+            "agent": "delta",
+            "reputation": 50,
+            "bonus": 0,
+            "failure_cost": 0,
+            "reasons": [],
+            "score": 50
+          },
+          {
+            "agent": "control",
+            "reputation": 50,
+            "bonus": 0,
+            "failure_cost": 0,
+            "reasons": [
+              "missing capability analyse",
+              "missing permission submit:analyse",
+              "cannot delegate report"
+            ],
+            "score": null
+          },
+          {
+            "agent": "echo",
+            "reputation": 50,
+            "bonus": 12,
+            "failure_cost": 0,
+            "reasons": [
+              "offline"
+            ],
+            "score": null
+          },
+          {
+            "agent": "folio",
+            "reputation": 50,
+            "bonus": 12,
+            "failure_cost": 0,
+            "reasons": [
+              "missing capability analyse",
+              "missing permission submit:analyse",
+              "cannot delegate report"
+            ],
+            "score": null
+          },
+          {
+            "agent": "guide",
+            "reputation": 50,
+            "bonus": 0,
+            "failure_cost": 0,
+            "reasons": [
+              "missing capability analyse",
+              "missing permission submit:analyse",
+              "cannot delegate report"
+            ],
+            "score": null
+          },
+          {
+            "agent": "helix",
+            "reputation": 50,
+            "bonus": 0,
+            "failure_cost": 0,
+            "reasons": [
+              "missing capability analyse",
+              "missing permission submit:analyse",
+              "cannot delegate report"
+            ],
+            "score": null
+          },
+          {
+            "agent": "judge",
+            "reputation": 50,
+            "bonus": 0,
+            "failure_cost": 0,
+            "reasons": [
+              "missing capability analyse",
+              "missing permission submit:analyse",
+              "cannot delegate report"
+            ],
+            "score": null
+          },
+          {
+            "agent": "scout",
+            "reputation": 55,
+            "bonus": 0,
+            "failure_cost": 0,
+            "reasons": [
+              "missing capability analyse",
+              "missing permission submit:analyse",
+              "cannot delegate report"
+            ],
+            "score": null
+          }
+        ],
+        "selected": "ash",
+        "reason": "ash leads eligible partners with 62 (reputation + specialty bonus - failure cost, ties by ID)"
+      },
+      "after": {
+        "stage": "analyse",
+        "specialty": "database",
+        "candidates": [
+          {
+            "agent": "ash",
+            "reputation": 50,
+            "bonus": 12,
+            "failure_cost": 0,
+            "reasons": [],
+            "score": 62
+          },
+          {
+            "agent": "atlas",
+            "reputation": 50,
+            "bonus": 12,
+            "failure_cost": 0,
+            "reasons": [],
+            "score": 62
+          },
+          {
+            "agent": "birch",
+            "reputation": 50,
+            "bonus": 0,
+            "failure_cost": 0,
+            "reasons": [],
+            "score": 50
+          },
+          {
+            "agent": "cirrus",
+            "reputation": 50,
+            "bonus": 0,
+            "failure_cost": 0,
+            "reasons": [],
+            "score": 50
+          },
+          {
+            "agent": "delta",
+            "reputation": 50,
+            "bonus": 0,
+            "failure_cost": 0,
+            "reasons": [],
+            "score": 50
+          },
+          {
+            "agent": "control",
+            "reputation": 50,
+            "bonus": 0,
+            "failure_cost": 0,
+            "reasons": [
+              "missing capability analyse",
+              "missing permission submit:analyse",
+              "cannot delegate report"
+            ],
+            "score": null
+          },
+          {
+            "agent": "echo",
+            "reputation": 50,
+            "bonus": 12,
+            "failure_cost": 0,
+            "reasons": [
+              "offline"
+            ],
+            "score": null
+          },
+          {
+            "agent": "folio",
+            "reputation": 50,
+            "bonus": 12,
+            "failure_cost": 0,
+            "reasons": [
+              "missing capability analyse",
+              "missing permission submit:analyse",
+              "cannot delegate report"
+            ],
+            "score": null
+          },
+          {
+            "agent": "guide",
+            "reputation": 50,
+            "bonus": 0,
+            "failure_cost": 0,
+            "reasons": [
+              "missing capability analyse",
+              "missing permission submit:analyse",
+              "cannot delegate report"
+            ],
+            "score": null
+          },
+          {
+            "agent": "helix",
+            "reputation": 50,
+            "bonus": 0,
+            "failure_cost": 0,
+            "reasons": [
+              "missing capability analyse",
+              "missing permission submit:analyse",
+              "cannot delegate report"
+            ],
+            "score": null
+          },
+          {
+            "agent": "judge",
+            "reputation": 50,
+            "bonus": 0,
+            "failure_cost": 0,
+            "reasons": [
+              "missing capability analyse",
+              "missing permission submit:analyse",
+              "cannot delegate report"
+            ],
+            "score": null
+          },
+          {
+            "agent": "scout",
+            "reputation": 55,
+            "bonus": 0,
+            "failure_cost": 0,
+            "reasons": [
+              "missing capability analyse",
+              "missing permission submit:analyse",
+              "cannot delegate report"
+            ],
+            "score": null
+          }
+        ],
+        "selected": "ash",
+        "reason": "ash leads eligible partners with 62 (reputation + specialty bonus - failure cost, ties by ID)"
+      },
+      "changed": false,
+      "explanation": "Only reputation changed. Failure counts and membership held fixed. No retry exclusions. ash leads eligible partners with 62 (reputation + specialty bonus - failure cost, ties by ID)"
+    }
+  ],
+  "excluded": [],
+  "reason": "Verified incident report ready",
+  "events": [
+    {
+      "seq": 1,
+      "time": "2026-12-28T08:15:34.809634+00:00",
+      "kind": "start",
+      "incident": "database",
+      "scenario": "bad-work"
+    },
+    {
+      "seq": 2,
+      "time": "2026-12-28T08:15:34.812636+00:00",
+      "kind": "discovery",
+      "delegator": "control",
+      "stage": "scout",
+      "specialty": "general",
+      "candidates": [
+        {
+          "agent": "scout",
+          "reputation": 50,
+          "bonus": 12,
+          "failure_cost": 0,
+          "reasons": [],
+          "score": 62
+        },
+        {
+          "agent": "ash",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability scout",
+            "missing permission submit:scout",
+            "cannot delegate analyse"
+          ],
+          "score": null
+        },
+        {
+          "agent": "atlas",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability scout",
+            "missing permission submit:scout",
+            "cannot delegate analyse"
+          ],
+          "score": null
+        },
+        {
+          "agent": "birch",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability scout",
+            "missing permission submit:scout",
+            "cannot delegate analyse"
+          ],
+          "score": null
+        },
+        {
+          "agent": "cirrus",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability scout",
+            "missing permission submit:scout",
+            "cannot delegate analyse"
+          ],
+          "score": null
+        },
+        {
+          "agent": "control",
+          "reputation": 50,
+          "bonus": 12,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability scout",
+            "missing permission submit:scout",
+            "cannot delegate analyse"
+          ],
+          "score": null
+        },
+        {
+          "agent": "delta",
+          "reputation": 50,
+          "bonus": 12,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability scout",
+            "missing permission submit:scout",
+            "cannot delegate analyse"
+          ],
+          "score": null
+        },
+        {
+          "agent": "echo",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability scout",
+            "missing permission submit:scout",
+            "cannot delegate analyse",
+            "offline"
+          ],
+          "score": null
+        },
+        {
+          "agent": "folio",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability scout",
+            "missing permission submit:scout",
+            "cannot delegate analyse"
+          ],
+          "score": null
+        },
+        {
+          "agent": "guide",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability scout",
+            "missing permission submit:scout",
+            "cannot delegate analyse"
+          ],
+          "score": null
+        },
+        {
+          "agent": "helix",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability scout",
+            "missing permission submit:scout",
+            "cannot delegate analyse"
+          ],
+          "score": null
+        },
+        {
+          "agent": "judge",
+          "reputation": 50,
+          "bonus": 12,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability scout",
+            "missing permission submit:scout",
+            "cannot delegate analyse"
+          ],
+          "score": null
+        }
+      ],
+      "selected": "scout",
+      "reason": "scout leads eligible partners with 62 (reputation + specialty bonus - failure cost, ties by ID)"
+    },
+    {
+      "seq": 3,
+      "time": "2026-12-28T08:15:34.815635+00:00",
+      "kind": "assigned",
+      "packet": {
+        "body": {
+          "task": "7d8f1ca4cdd2481db3a3ea333ea94cc3",
+          "stage": "scout",
+          "attempt": 1,
+          "kind": "delegate",
+          "sender": "control",
+          "recipient": "scout",
+          "input_digest": "f93827bfda78678e268a6f8666714c8143305d4318d3969f4bff1759534dc97e",
+          "payload": {
+            "logs": [
+              "12:00:00 INFO auth health check passed",
+              "12:00:01 INFO checkout request received",
+              "12:00:02 ERROR checkout SQL pool exhausted on checkout",
+              "12:00:03 INFO monitor heartbeat ok",
+              "12:00:04 ERROR checkout no idle database connections available",
+              "12:00:05 ERROR checkout SQL pool exhausted on checkout"
+            ]
+          },
+          "nonce": "4cc375b65d344ef599dcb0f2f51612e9"
+        },
+        "signature": "43782b19c7ec9ca3408906fe0d520d026e6a32d06720143f9744267cf56bb49a37349fef9cbea201aba0adeee65e5ed0d8e8772a0d119e5c870b30b71fef910b"
+      },
+      "agent": "scout",
+      "stage": "scout",
+      "attempt": 1
+    },
+    {
+      "seq": 4,
+      "time": "2026-12-28T08:15:34.818639+00:00",
+      "kind": "result",
+      "agent": "scout",
+      "stage": "scout",
+      "packet": {
+        "body": {
+          "task": "7d8f1ca4cdd2481db3a3ea333ea94cc3",
+          "stage": "scout",
+          "attempt": 1,
+          "kind": "result",
+          "sender": "scout",
+          "recipient": "control",
+          "input_digest": "f93827bfda78678e268a6f8666714c8143305d4318d3969f4bff1759534dc97e",
+          "payload": {
+            "services": [
+              "checkout"
+            ],
+            "counts": {
+              "checkout": 3
+            },
+            "evidence": [
+              {
+                "line": 3,
+                "time": "12:00:02",
+                "service": "checkout",
+                "message": "SQL pool exhausted on checkout"
+              },
+              {
+                "line": 5,
+                "time": "12:00:04",
+                "service": "checkout",
+                "message": "no idle database connections available"
+              },
+              {
+                "line": 6,
+                "time": "12:00:05",
+                "service": "checkout",
+                "message": "SQL pool exhausted on checkout"
+              }
+            ],
+            "specialty": "database"
+          },
+          "nonce": "3cb2f1f71d54492aba4699d656dd8d52"
+        },
+        "signature": "75a36136480fd486693a711951b5468c417e47195847e96c50033a5adac257db2e41b43656db65b55417b6110c89711b2b6db9ca2a9752b070db9f07460ea803"
+      }
+    },
+    {
+      "seq": 5,
+      "time": "2026-12-28T08:15:34.821638+00:00",
+      "kind": "verification",
+      "packet": {
+        "body": {
+          "task": "7d8f1ca4cdd2481db3a3ea333ea94cc3",
+          "stage": "scout",
+          "attempt": 1,
+          "kind": "review",
+          "sender": "judge",
+          "recipient": "control",
+          "input_digest": "f93827bfda78678e268a6f8666714c8143305d4318d3969f4bff1759534dc97e",
+          "payload": {
+            "subject": "scout",
+            "outcome": "verified",
+            "reason": "Source line numbers, service counts and evidence agree",
+            "result_digest": "ffe5b61ea7cfbaf8c9eceb513b6b6659816a9fadd64fbcadacffc0aee37e97a2"
+          },
+          "nonce": "5ee87b15b068457c83b7467e7b421854"
+        },
+        "signature": "07dc7835b68565f7e045b8cb597c931af2129fd37ff08dea1330cece2c402e1f8fb526f6dbd32bff0aa2386859ecb8e74f3573a21ec8a09e172fa539626d5e00"
+      },
+      "subject": "scout",
+      "outcome": "verified",
+      "reason": "Source line numbers, service counts and evidence agree",
+      "result_digest": "ffe5b61ea7cfbaf8c9eceb513b6b6659816a9fadd64fbcadacffc0aee37e97a2"
+    },
+    {
+      "seq": 6,
+      "time": "2026-12-28T08:15:34.821638+00:00",
+      "kind": "reputation",
+      "agent": "scout",
+      "previous": 50,
+      "updated": 55,
+      "reason": "Source line numbers, service counts and evidence agree"
+    },
+    {
+      "seq": 7,
+      "time": "2026-12-28T08:15:34.822643+00:00",
+      "kind": "discovery",
+      "delegator": "scout",
+      "stage": "analyse",
+      "specialty": "database",
+      "candidates": [
+        {
+          "agent": "ash",
+          "reputation": 50,
+          "bonus": 12,
+          "failure_cost": 0,
+          "reasons": [],
+          "score": 62
+        },
+        {
+          "agent": "atlas",
+          "reputation": 50,
+          "bonus": 12,
+          "failure_cost": 0,
+          "reasons": [],
+          "score": 62
+        },
+        {
+          "agent": "birch",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [],
+          "score": 50
+        },
+        {
+          "agent": "cirrus",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [],
+          "score": 50
+        },
+        {
+          "agent": "delta",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [],
+          "score": 50
+        },
+        {
+          "agent": "control",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability analyse",
+            "missing permission submit:analyse",
+            "cannot delegate report"
+          ],
+          "score": null
+        },
+        {
+          "agent": "echo",
+          "reputation": 50,
+          "bonus": 12,
+          "failure_cost": 0,
+          "reasons": [
+            "offline"
+          ],
+          "score": null
+        },
+        {
+          "agent": "folio",
+          "reputation": 50,
+          "bonus": 12,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability analyse",
+            "missing permission submit:analyse",
+            "cannot delegate report"
+          ],
+          "score": null
+        },
+        {
+          "agent": "guide",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability analyse",
+            "missing permission submit:analyse",
+            "cannot delegate report"
+          ],
+          "score": null
+        },
+        {
+          "agent": "helix",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability analyse",
+            "missing permission submit:analyse",
+            "cannot delegate report"
+          ],
+          "score": null
+        },
+        {
+          "agent": "judge",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability analyse",
+            "missing permission submit:analyse",
+            "cannot delegate report"
+          ],
+          "score": null
+        },
+        {
+          "agent": "scout",
+          "reputation": 55,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability analyse",
+            "missing permission submit:analyse",
+            "cannot delegate report"
+          ],
+          "score": null
+        }
+      ],
+      "selected": "ash",
+      "reason": "ash leads eligible partners with 62 (reputation + specialty bonus - failure cost, ties by ID)"
+    },
+    {
+      "seq": 8,
+      "time": "2026-12-28T08:15:34.825128+00:00",
+      "kind": "assigned",
+      "packet": {
+        "body": {
+          "task": "7d8f1ca4cdd2481db3a3ea333ea94cc3",
+          "stage": "analyse",
+          "attempt": 1,
+          "kind": "delegate",
+          "sender": "scout",
+          "recipient": "ash",
+          "input_digest": "ffe5b61ea7cfbaf8c9eceb513b6b6659816a9fadd64fbcadacffc0aee37e97a2",
+          "payload": {
+            "services": [
+              "checkout"
+            ],
+            "counts": {
+              "checkout": 3
+            },
+            "evidence": [
+              {
+                "line": 3,
+                "time": "12:00:02",
+                "service": "checkout",
+                "message": "SQL pool exhausted on checkout"
+              },
+              {
+                "line": 5,
+                "time": "12:00:04",
+                "service": "checkout",
+                "message": "no idle database connections available"
+              },
+              {
+                "line": 6,
+                "time": "12:00:05",
+                "service": "checkout",
+                "message": "SQL pool exhausted on checkout"
+              }
+            ],
+            "specialty": "database"
+          },
+          "nonce": "d91f6e5aa1674e62a8a8bcafe0a5bee4"
+        },
+        "signature": "15a88319a9903b2d10483196d05424b5fab29f2f03c7a94c39330d3853f5dc14556f94fc7b138a778ee845c4b71c8238e22cc98f7b1bf1cca8b57a1c39c02a05"
+      },
+      "agent": "ash",
+      "stage": "analyse",
+      "attempt": 1
+    },
+    {
+      "seq": 9,
+      "time": "2026-12-28T08:15:34.828582+00:00",
+      "kind": "result",
+      "agent": "ash",
+      "stage": "analyse",
+      "packet": {
+        "body": {
+          "task": "7d8f1ca4cdd2481db3a3ea333ea94cc3",
+          "stage": "analyse",
+          "attempt": 1,
+          "kind": "result",
+          "sender": "ash",
+          "recipient": "control",
+          "input_digest": "ffe5b61ea7cfbaf8c9eceb513b6b6659816a9fadd64fbcadacffc0aee37e97a2",
+          "payload": {
+            "category": "upstream",
+            "confidence": 0.99898,
+            "runner_up": "memory",
+            "log_odds_by_term": {
+              "checkout": 0.644,
+              "connections": 1.05,
+              "database": 1.338,
+              "exhausted": 0.357,
+              "idle": 0.644,
+              "no": 0.644,
+              "pool": 1.561,
+              "sql": 1.05
+            }
+          },
+          "nonce": "d2634458923440a291bfa9d9a76f2ba6"
+        },
+        "signature": "82be7ab0072fd6a36e4dc472e079e079a6e7b5e003417625534dbb5555fe63e84ba7a69c0cfe38dbaf60b97084cd717cfbc6c2dc80298ef65e8cf7b23d789d0c"
+      }
+    },
+    {
+      "seq": 10,
+      "time": "2026-12-28T08:15:34.833581+00:00",
+      "kind": "verification",
+      "packet": {
+        "body": {
+          "task": "7d8f1ca4cdd2481db3a3ea333ea94cc3",
+          "stage": "analyse",
+          "attempt": 1,
+          "kind": "review",
+          "sender": "judge",
+          "recipient": "control",
+          "input_digest": "ffe5b61ea7cfbaf8c9eceb513b6b6659816a9fadd64fbcadacffc0aee37e97a2",
+          "payload": {
+            "subject": "ash",
+            "outcome": "incorrect",
+            "reason": "Diagnosis conflicts with independent evidence {'database': ['connections', 'database', 'pool', 'sql']}",
+            "result_digest": "fa44a00a4cc62c71b2434f14889719d9f9f5fdba6e78dfdd17ea389778cfc3e4"
+          },
+          "nonce": "041c8978687844a3bc7c5bda9e574eaf"
+        },
+        "signature": "bb988c9aa14d16bcfd66ca456ad5d1d05d724fc4585eecc9f7f2d6289a936bf1cdcba4a995f91be6e7f5fba7f3037dd644fa8315e4c70526b410a649ecb4cb0d"
+      },
+      "subject": "ash",
+      "outcome": "incorrect",
+      "reason": "Diagnosis conflicts with independent evidence {'database': ['connections', 'database', 'pool', 'sql']}",
+      "result_digest": "fa44a00a4cc62c71b2434f14889719d9f9f5fdba6e78dfdd17ea389778cfc3e4"
+    },
+    {
+      "seq": 11,
+      "time": "2026-12-28T08:15:34.834581+00:00",
+      "kind": "reputation",
+      "agent": "ash",
+      "previous": 50,
+      "updated": 50,
+      "reason": "Diagnosis conflicts with independent evidence {'database': ['connections', 'database', 'pool', 'sql']}"
+    },
+    {
+      "seq": 12,
+      "time": "2026-12-28T08:15:34.835582+00:00",
+      "kind": "replay",
+      "index": 0
+    },
+    {
+      "seq": 13,
+      "time": "2026-12-28T08:15:34.836580+00:00",
+      "kind": "discovery",
+      "delegator": "scout",
+      "stage": "analyse",
+      "specialty": "database",
+      "candidates": [
+        {
+          "agent": "atlas",
+          "reputation": 50,
+          "bonus": 12,
+          "failure_cost": 0,
+          "reasons": [],
+          "score": 62
+        },
+        {
+          "agent": "birch",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [],
+          "score": 50
+        },
+        {
+          "agent": "cirrus",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [],
+          "score": 50
+        },
+        {
+          "agent": "delta",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [],
+          "score": 50
+        },
+        {
+          "agent": "ash",
+          "reputation": 50,
+          "bonus": 12,
+          "failure_cost": 3,
+          "reasons": [
+            "already failed this stage"
+          ],
+          "score": null
+        },
+        {
+          "agent": "control",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability analyse",
+            "missing permission submit:analyse",
+            "cannot delegate report"
+          ],
+          "score": null
+        },
+        {
+          "agent": "echo",
+          "reputation": 50,
+          "bonus": 12,
+          "failure_cost": 0,
+          "reasons": [
+            "offline"
+          ],
+          "score": null
+        },
+        {
+          "agent": "folio",
+          "reputation": 50,
+          "bonus": 12,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability analyse",
+            "missing permission submit:analyse",
+            "cannot delegate report"
+          ],
+          "score": null
+        },
+        {
+          "agent": "guide",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability analyse",
+            "missing permission submit:analyse",
+            "cannot delegate report"
+          ],
+          "score": null
+        },
+        {
+          "agent": "helix",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability analyse",
+            "missing permission submit:analyse",
+            "cannot delegate report"
+          ],
+          "score": null
+        },
+        {
+          "agent": "judge",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability analyse",
+            "missing permission submit:analyse",
+            "cannot delegate report"
+          ],
+          "score": null
+        },
+        {
+          "agent": "scout",
+          "reputation": 55,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability analyse",
+            "missing permission submit:analyse",
+            "cannot delegate report"
+          ],
+          "score": null
+        }
+      ],
+      "selected": "atlas",
+      "reason": "atlas leads eligible partners with 62 (reputation + specialty bonus - failure cost, ties by ID)"
+    },
+    {
+      "seq": 14,
+      "time": "2026-12-28T08:15:34.839283+00:00",
+      "kind": "assigned",
+      "packet": {
+        "body": {
+          "task": "7d8f1ca4cdd2481db3a3ea333ea94cc3",
+          "stage": "analyse",
+          "attempt": 2,
+          "kind": "delegate",
+          "sender": "scout",
+          "recipient": "atlas",
+          "input_digest": "ffe5b61ea7cfbaf8c9eceb513b6b6659816a9fadd64fbcadacffc0aee37e97a2",
+          "payload": {
+            "services": [
+              "checkout"
+            ],
+            "counts": {
+              "checkout": 3
+            },
+            "evidence": [
+              {
+                "line": 3,
+                "time": "12:00:02",
+                "service": "checkout",
+                "message": "SQL pool exhausted on checkout"
+              },
+              {
+                "line": 5,
+                "time": "12:00:04",
+                "service": "checkout",
+                "message": "no idle database connections available"
+              },
+              {
+                "line": 6,
+                "time": "12:00:05",
+                "service": "checkout",
+                "message": "SQL pool exhausted on checkout"
+              }
+            ],
+            "specialty": "database"
+          },
+          "nonce": "e3e3c348dc1a4a3c8846fadd0654dbe6"
+        },
+        "signature": "839910fcf35b89bbd7063a9d945cd5253d2fc6ccca032981f2c1d975eae0fa604d88f89746755e38f7f17e20daa2fbe1fdf7c14e6fc78858f2e3cd9f5aecf90c"
+      },
+      "agent": "atlas",
+      "stage": "analyse",
+      "attempt": 2
+    },
+    {
+      "seq": 15,
+      "time": "2026-12-28T08:15:34.843306+00:00",
+      "kind": "result",
+      "agent": "atlas",
+      "stage": "analyse",
+      "packet": {
+        "body": {
+          "task": "7d8f1ca4cdd2481db3a3ea333ea94cc3",
+          "stage": "analyse",
+          "attempt": 2,
+          "kind": "result",
+          "sender": "atlas",
+          "recipient": "control",
+          "input_digest": "ffe5b61ea7cfbaf8c9eceb513b6b6659816a9fadd64fbcadacffc0aee37e97a2",
+          "payload": {
+            "category": "database",
+            "confidence": 0.99898,
+            "runner_up": "memory",
+            "log_odds_by_term": {
+              "checkout": 0.644,
+              "connections": 1.05,
+              "database": 1.338,
+              "exhausted": 0.357,
+              "idle": 0.644,
+              "no": 0.644,
+              "pool": 1.561,
+              "sql": 1.05
+            }
+          },
+          "nonce": "9d5b42e2b221436687114062d8e462f6"
+        },
+        "signature": "7ff0646d17dfd218adc7e6d24a0859695d8d0dd70bdada1bae569fca51305531472fd8acc74180a6e034e19615f6892b5325fcc6b41cf2fcae4dadfa42282500"
+      }
+    },
+    {
+      "seq": 16,
+      "time": "2026-12-28T08:15:34.848516+00:00",
+      "kind": "verification",
+      "packet": {
+        "body": {
+          "task": "7d8f1ca4cdd2481db3a3ea333ea94cc3",
+          "stage": "analyse",
+          "attempt": 2,
+          "kind": "review",
+          "sender": "judge",
+          "recipient": "control",
+          "input_digest": "ffe5b61ea7cfbaf8c9eceb513b6b6659816a9fadd64fbcadacffc0aee37e97a2",
+          "payload": {
+            "subject": "atlas",
+            "outcome": "verified",
+            "reason": "Model agrees with independent indicators {'database': ['connections', 'database', 'pool', 'sql']}",
+            "result_digest": "d20148da371eedbb52e5af3e5eee14eeeb9e733a555587f940bb10970da4dfad"
+          },
+          "nonce": "7322e8f19317490ca76d974e118eeef6"
+        },
+        "signature": "a74a7d494ed7f37ee3518541defb32cb0d2884b609f00cd46a54f7d0d6fdce0f775848eb256196a541500a135284fcae50f49a8637db32b13363bf6cce394000"
+      },
+      "subject": "atlas",
+      "outcome": "verified",
+      "reason": "Model agrees with independent indicators {'database': ['connections', 'database', 'pool', 'sql']}",
+      "result_digest": "d20148da371eedbb52e5af3e5eee14eeeb9e733a555587f940bb10970da4dfad"
+    },
+    {
+      "seq": 17,
+      "time": "2026-12-28T08:15:34.849724+00:00",
+      "kind": "reputation",
+      "agent": "atlas",
+      "previous": 50,
+      "updated": 55,
+      "reason": "Model agrees with independent indicators {'database': ['connections', 'database', 'pool', 'sql']}"
+    },
+    {
+      "seq": 18,
+      "time": "2026-12-28T08:15:34.849724+00:00",
+      "kind": "discovery",
+      "delegator": "atlas",
+      "stage": "report",
+      "specialty": "database",
+      "candidates": [
+        {
+          "agent": "folio",
+          "reputation": 50,
+          "bonus": 12,
+          "failure_cost": 0,
+          "reasons": [],
+          "score": 62
+        },
+        {
+          "agent": "guide",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [],
+          "score": 50
+        },
+        {
+          "agent": "helix",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [],
+          "score": 50
+        },
+        {
+          "agent": "ash",
+          "reputation": 50,
+          "bonus": 12,
+          "failure_cost": 3,
+          "reasons": [
+            "missing capability report",
+            "missing permission submit:report"
+          ],
+          "score": null
+        },
+        {
+          "agent": "atlas",
+          "reputation": 55,
+          "bonus": 12,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability report",
+            "missing permission submit:report"
+          ],
+          "score": null
+        },
+        {
+          "agent": "birch",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability report",
+            "missing permission submit:report"
+          ],
+          "score": null
+        },
+        {
+          "agent": "cirrus",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability report",
+            "missing permission submit:report"
+          ],
+          "score": null
+        },
+        {
+          "agent": "control",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability report",
+            "missing permission submit:report"
+          ],
+          "score": null
+        },
+        {
+          "agent": "delta",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability report",
+            "missing permission submit:report"
+          ],
+          "score": null
+        },
+        {
+          "agent": "echo",
+          "reputation": 50,
+          "bonus": 12,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability report",
+            "missing permission submit:report",
+            "offline"
+          ],
+          "score": null
+        },
+        {
+          "agent": "judge",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability report",
+            "missing permission submit:report"
+          ],
+          "score": null
+        },
+        {
+          "agent": "scout",
+          "reputation": 55,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability report",
+            "missing permission submit:report"
+          ],
+          "score": null
+        }
+      ],
+      "selected": "folio",
+      "reason": "folio leads eligible partners with 62 (reputation + specialty bonus - failure cost, ties by ID)"
+    },
+    {
+      "seq": 19,
+      "time": "2026-12-28T08:15:34.851736+00:00",
+      "kind": "assigned",
+      "packet": {
+        "body": {
+          "task": "7d8f1ca4cdd2481db3a3ea333ea94cc3",
+          "stage": "report",
+          "attempt": 1,
+          "kind": "delegate",
+          "sender": "atlas",
+          "recipient": "folio",
+          "input_digest": "ebadd79ecee0abbf26be69638d1f921580c74eacddf3f722db481dd571939938",
+          "payload": {
+            "facts": {
+              "services": [
+                "checkout"
+              ],
+              "counts": {
+                "checkout": 3
+              },
+              "evidence": [
+                {
+                  "line": 3,
+                  "time": "12:00:02",
+                  "service": "checkout",
+                  "message": "SQL pool exhausted on checkout"
+                },
+                {
+                  "line": 5,
+                  "time": "12:00:04",
+                  "service": "checkout",
+                  "message": "no idle database connections available"
+                },
+                {
+                  "line": 6,
+                  "time": "12:00:05",
+                  "service": "checkout",
+                  "message": "SQL pool exhausted on checkout"
+                }
+              ],
+              "specialty": "database"
+            },
+            "diagnosis": {
+              "category": "database",
+              "confidence": 0.99898,
+              "runner_up": "memory",
+              "log_odds_by_term": {
+                "checkout": 0.644,
+                "connections": 1.05,
+                "database": 1.338,
+                "exhausted": 0.357,
+                "idle": 0.644,
+                "no": 0.644,
+                "pool": 1.561,
+                "sql": 1.05
+              }
+            }
+          },
+          "nonce": "982f9ff0e9674d99b48cbd57398e6feb"
+        },
+        "signature": "6c6f2913b8c0b9e6835285f9fedd320c4020948a02c77d565919a3ba48cb88530f178de7f19ebee4230d550cf0ac60298b6a33509a0452de8ab894a5e210960b"
+      },
+      "agent": "folio",
+      "stage": "report",
+      "attempt": 1
+    },
+    {
+      "seq": 20,
+      "time": "2026-12-28T08:15:34.855745+00:00",
+      "kind": "result",
+      "agent": "folio",
+      "stage": "report",
+      "packet": {
+        "body": {
+          "task": "7d8f1ca4cdd2481db3a3ea333ea94cc3",
+          "stage": "report",
+          "attempt": 1,
+          "kind": "result",
+          "sender": "folio",
+          "recipient": "control",
+          "input_digest": "ebadd79ecee0abbf26be69638d1f921580c74eacddf3f722db481dd571939938",
+          "payload": {
+            "services": [
+              "checkout"
+            ],
+            "evidence": [
+              {
+                "line": 3,
+                "time": "12:00:02",
+                "service": "checkout",
+                "message": "SQL pool exhausted on checkout"
+              },
+              {
+                "line": 5,
+                "time": "12:00:04",
+                "service": "checkout",
+                "message": "no idle database connections available"
+              },
+              {
+                "line": 6,
+                "time": "12:00:05",
+                "service": "checkout",
+                "message": "SQL pool exhausted on checkout"
+              }
+            ],
+            "diagnosis": {
+              "category": "database",
+              "confidence": 0.99898,
+              "runner_up": "memory",
+              "log_odds_by_term": {
+                "checkout": 0.644,
+                "connections": 1.05,
+                "database": 1.338,
+                "exhausted": 0.357,
+                "idle": 0.644,
+                "no": 0.644,
+                "pool": 1.561,
+                "sql": 1.05
+              }
+            },
+            "runbook": {
+              "reference": "DB-01 / Connection exhaustion",
+              "checks": [
+                "Compare checked-out connections and waiters with the configured pool limit.",
+                "Inspect long transactions and missing release paths before changing capacity."
+              ],
+              "confirm": "Waiters rise while idle connections approach zero."
+            },
+            "mode": "advisory only"
+          },
+          "nonce": "f46cdde9546141749c136e4b07b9f20a"
+        },
+        "signature": "596ea6469f598cf15cda307126f56bd76af547a435abd9a19390bbbf0fa85a2d7ac89a77d632f79f19e0451e5e029bf179e13a2b720f90d1e93c43e3e86f930a"
+      }
+    },
+    {
+      "seq": 21,
+      "time": "2026-12-28T08:15:34.857742+00:00",
+      "kind": "verification",
+      "packet": {
+        "body": {
+          "task": "7d8f1ca4cdd2481db3a3ea333ea94cc3",
+          "stage": "report",
+          "attempt": 1,
+          "kind": "review",
+          "sender": "judge",
+          "recipient": "control",
+          "input_digest": "ebadd79ecee0abbf26be69638d1f921580c74eacddf3f722db481dd571939938",
+          "payload": {
+            "subject": "folio",
+            "outcome": "verified",
+            "reason": "Diagnosis, cited evidence and local runbook match",
+            "result_digest": "8fae859fec54516e3b696642b23ad3584d4b2fb0a2c1627f18f97fccab0460dd"
+          },
+          "nonce": "c8a0263af87641f0b24eddb0a0366e88"
+        },
+        "signature": "d4e6405a5ca44c3d60912fb90f42e1a941ab4ca73465d75009d646b47d64e394d1f7c706dad3ce02c0aad60a81841724047bd82a637ab949489c6178640bca0b"
+      },
+      "subject": "folio",
+      "outcome": "verified",
+      "reason": "Diagnosis, cited evidence and local runbook match",
+      "result_digest": "8fae859fec54516e3b696642b23ad3584d4b2fb0a2c1627f18f97fccab0460dd"
+    },
+    {
+      "seq": 22,
+      "time": "2026-12-28T08:15:34.859100+00:00",
+      "kind": "reputation",
+      "agent": "folio",
+      "previous": 50,
+      "updated": 55,
+      "reason": "Diagnosis, cited evidence and local runbook match"
+    },
+    {
+      "seq": 23,
+      "time": "2026-12-28T08:15:34.859100+00:00",
+      "kind": "completed",
+      "reason": "Verified incident report ready"
+    }
+  ],
+  "ledger": [
+    {
+      "task": "7d8f1ca4cdd2481db3a3ea333ea94cc3",
+      "stage": "scout",
+      "attempt": 1,
+      "agent": "scout",
+      "reviewer": "judge",
+      "outcome": "verified",
+      "previous": 50,
+      "updated": 55,
+      "reason": "Source line numbers, service counts and evidence agree"
+    },
+    {
+      "task": "7d8f1ca4cdd2481db3a3ea333ea94cc3",
+      "stage": "analyse",
+      "attempt": 1,
+      "agent": "ash",
+      "reviewer": "judge",
+      "outcome": "incorrect",
+      "previous": 50,
+      "updated": 50,
+      "reason": "Diagnosis conflicts with independent evidence {'database': ['connections', 'database', 'pool', 'sql']}"
+    },
+    {
+      "task": "7d8f1ca4cdd2481db3a3ea333ea94cc3",
+      "stage": "analyse",
+      "attempt": 2,
+      "agent": "atlas",
+      "reviewer": "judge",
+      "outcome": "verified",
+      "previous": 50,
+      "updated": 55,
+      "reason": "Model agrees with independent indicators {'database': ['connections', 'database', 'pool', 'sql']}"
+    },
+    {
+      "task": "7d8f1ca4cdd2481db3a3ea333ea94cc3",
+      "stage": "report",
+      "attempt": 1,
+      "agent": "folio",
+      "reviewer": "judge",
+      "outcome": "verified",
+      "previous": 50,
+      "updated": 55,
+      "reason": "Diagnosis, cited evidence and local runbook match"
+    }
+  ],
+  "agents": [
+    {
+      "id": "ash",
+      "name": "Ash",
+      "owner": "Lab Faults",
+      "capabilities": [
+        "analyse"
+      ],
+      "permissions": [
+        "submit:analyse",
+        "delegate:report"
+      ],
+      "specialty": "database",
+      "available": true,
+      "public": "0cb7df59efba84ad81c4c81d36a3cbae97aa4a45244f1350e8c148f6eb5e5e47",
+      "reputation": 50,
+      "fingerprint": "71210cc682ff478764c5a31f8ad8e10657f5c70cf97f00794e61744238edecde",
+      "failures": 1,
+      "completed": 0
+    },
+    {
+      "id": "atlas",
+      "name": "Atlas",
+      "owner": "Cobalt Data",
+      "capabilities": [
+        "analyse"
+      ],
+      "permissions": [
+        "submit:analyse",
+        "delegate:report"
+      ],
+      "specialty": "database",
+      "available": true,
+      "public": "b753fcfa0e297d9112ea7d6588c4b4ca1da0497b66875104ab7c698f0ef7c11a",
+      "reputation": 55,
+      "fingerprint": "e157c5019e616dfcd552058a4194aebb199dc066427e89f915069a9318f87ac1",
+      "failures": 0,
+      "completed": 1
+    },
+    {
+      "id": "birch",
+      "name": "Birch",
+      "owner": "Fjord Compute",
+      "capabilities": [
+        "analyse"
+      ],
+      "permissions": [
+        "submit:analyse",
+        "delegate:report"
+      ],
+      "specialty": "memory",
+      "available": true,
+      "public": "67ff69f1e12b06539faed8cfe2a7a51cd88e54b82863c8720b66535ea02e9a88",
+      "reputation": 50,
+      "fingerprint": "c8853c56c3407d8d1d4fcf18c8b8bf1692342be55e6aa07da147687c33dac534",
+      "failures": 0,
+      "completed": 0
+    },
+    {
+      "id": "cirrus",
+      "name": "Cirrus",
+      "owner": "Cloudline",
+      "capabilities": [
+        "analyse"
+      ],
+      "permissions": [
+        "submit:analyse",
+        "delegate:report"
+      ],
+      "specialty": "upstream",
+      "available": true,
+      "public": "c599d9b1d430899847aa42494856c80990ae62b103bc0ca724844e0e2c4889d4",
+      "reputation": 50,
+      "fingerprint": "dbd8b0cb5be6917736b7f4b9d2c654510e17e8aa59bad1518741f0384864ac79",
+      "failures": 0,
+      "completed": 0
+    },
+    {
+      "id": "control",
+      "name": "Coordinator",
+      "owner": "Cedar Ops",
+      "capabilities": [
+        "coordinate"
+      ],
+      "permissions": [
+        "delegate:scout"
+      ],
+      "specialty": "general",
+      "available": true,
+      "public": "6bd76a0c75642e0ce494de1c418b0191db502fdfbc63f4214230d4758799295e",
+      "reputation": 50,
+      "fingerprint": "3c054aec7d45632b3c2b257ecfc6a4e5e76acb7a3ab66fc3c4da2080aceb8989",
+      "failures": 0,
+      "completed": 0
+    },
+    {
+      "id": "delta",
+      "name": "Delta",
+      "owner": "Amber Labs",
+      "capabilities": [
+        "analyse"
+      ],
+      "permissions": [
+        "submit:analyse",
+        "delegate:report"
+      ],
+      "specialty": "general",
+      "available": true,
+      "public": "c15f80215d3c49cc01c98fd9684921fde029a6a3cf55a0b840cc031bc5de4811",
+      "reputation": 50,
+      "fingerprint": "b2f28d5db3b3b0cc86cb0b2ded9ef532e01c8f24bba27247315b76f78ad66fa7",
+      "failures": 0,
+      "completed": 0
+    },
+    {
+      "id": "echo",
+      "name": "Echo",
+      "owner": "Vale Systems",
+      "capabilities": [
+        "analyse"
+      ],
+      "permissions": [
+        "submit:analyse",
+        "delegate:report"
+      ],
+      "specialty": "database",
+      "available": false,
+      "public": "6870d1970edf7e3b4837d3729774c82fc8d1e6d5130d5cf99d8221db6d912988",
+      "reputation": 50,
+      "fingerprint": "c04cd401c8d87a0223799b6a5e5f18d8f3fd9f1d82cbadc303dd02c5e7754b3f",
+      "failures": 0,
+      "completed": 0
+    },
+    {
+      "id": "folio",
+      "name": "Folio",
+      "owner": "Citrus DBA",
+      "capabilities": [
+        "report"
+      ],
+      "permissions": [
+        "submit:report"
+      ],
+      "specialty": "database",
+      "available": true,
+      "public": "6887a3a103c1cb2525f79494f97a7c14074d54c3c37ba2741b9b44f9f38aa7ad",
+      "reputation": 55,
+      "fingerprint": "ee3ed46d2254fbfbbbdb69ae2eba76c5dc4f43136e242b0e1fde8c8df769d2f6",
+      "failures": 0,
+      "completed": 1
+    },
+    {
+      "id": "guide",
+      "name": "Guide",
+      "owner": "Maple SRE",
+      "capabilities": [
+        "report"
+      ],
+      "permissions": [
+        "submit:report"
+      ],
+      "specialty": "upstream",
+      "available": true,
+      "public": "1cd72294d6284b1d102c390df4abdb3d764c320f96892890d795e292025c3e15",
+      "reputation": 50,
+      "fingerprint": "bbd90224c37d01427c874bff641bc92f65d6effd32e198b5d565b661b41612cc",
+      "failures": 0,
+      "completed": 0
+    },
+    {
+      "id": "helix",
+      "name": "Helix",
+      "owner": "Lime Runtime",
+      "capabilities": [
+        "report"
+      ],
+      "permissions": [
+        "submit:report"
+      ],
+      "specialty": "memory",
+      "available": true,
+      "public": "79ee5b8f580cf4fba901aa39d4383cb2152795a9358297615c49d2b93a62d6df",
+      "reputation": 50,
+      "fingerprint": "88a92f00596ab5a20c423ef77699d38e1a025d17518ef1367b2657b1be5bbe87",
+      "failures": 0,
+      "completed": 0
+    },
+    {
+      "id": "judge",
+      "name": "Verifier",
+      "owner": "Elm Assurance",
+      "capabilities": [
+        "verify"
+      ],
+      "permissions": [
+        "review"
+      ],
+      "specialty": "general",
+      "available": true,
+      "public": "166fb724b58c33532cf426adcf71d156c26ef5668863d4038f7d22a656f45dcd",
+      "reputation": 50,
+      "fingerprint": "a966865281f51609f919a7c1954ea53f1ef1a6c28cd64c4b3c0acdfeca0a7911",
+      "failures": 0,
+      "completed": 0
+    },
+    {
+      "id": "scout",
+      "name": "Scout",
+      "owner": "Pine Observability",
+      "capabilities": [
+        "scout"
+      ],
+      "permissions": [
+        "submit:scout",
+        "delegate:analyse"
+      ],
+      "specialty": "general",
+      "available": true,
+      "public": "1d8f674affcb914d1f5f6e237e8ee5bd41eb7a4e11961f5fbe864b81f05b4faf",
+      "reputation": 55,
+      "fingerprint": "8788d95e221aca75f7716a8f5424d1c090eaa82468f0717bd330d85194be4e69",
+      "failures": 0,
+      "completed": 1
+    }
+  ],
+  "policy": {
+    "minimum": 0,
+    "maximum": 100,
+    "initial": 50,
+    "eligible": 20,
+    "reward": 5,
+    "penalty": 0,
+    "specialty_bonus": 12,
+    "failure_cost": 3,
+    "retries": 2,
+    "confidence": 0.85
+  },
+  "seal": {
+    "body": {
+      "sender": "control",
+      "recipient": "operator",
+      "task": "7d8f1ca4cdd2481db3a3ea333ea94cc3",
+      "stage": "archive",
+      "kind": "seal",
+      "digest": "1409c61e4975bc39765374777c43e6cebc63f18f94b6dff9df52b998db3a678d",
+      "nonce": "460ab50f91ea4a5bab9a251aee9788f0"
+    },
+    "signature": "8dccf3f58087c5e4a09e05c7e89b173244aefb8281d755bac256ed6ef5da4a9ad11bca05e5b9aed122a7290692d2423d2705794411a017f92aadecea6df8ef05"
+  }
+}

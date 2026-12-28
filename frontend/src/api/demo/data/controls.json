@@ -1,0 +1,21 @@
+{
+  "autonomy": "autonomous",
+  "reputationFrozen": false,
+  "approvals": [],
+  "audit": [
+    {
+      "id": "audit-2",
+      "at": "2026-12-27T22:40:00.000Z",
+      "operator": "Operator",
+      "action": "Released Cinder",
+      "reason": "Reviewed the report. Cinder was misled and the file is fixed."
+    },
+    {
+      "id": "audit-1",
+      "at": "2026-12-26T12:00:00.000Z",
+      "operator": "Operator",
+      "action": "Ignored vouches from accounts under a week old",
+      "reason": "Follow-up to the Halcyon investigation."
+    }
+  ]
+}

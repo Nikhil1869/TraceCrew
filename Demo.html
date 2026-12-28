@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TraceCrew · Recorded demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102934;color:#e9f3f2;font:18px/1.5 system-ui}
+main{width:min(860px,92%);margin:5vh auto}header,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header{font-size:16px;margin-bottom:4vh}header b{font-size:24px;margin-right:auto}
+article{min-height:430px}small{color:#69e1bc;text-transform:uppercase;letter-spacing:2px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.12;margin:18px 0}p{color:#c4d5dc}
+table{width:100%;border-collapse:collapse;font-size:clamp(14px,2vw,18px)}
+th,td{padding:12px 6px;text-align:left;border-top:1px solid #375059}th{width:32%;color:#8be8c9}
+footer{margin:22px 0}button{padding:10px 16px;border:1px solid #8be8c9;color:inherit;background:none;border-radius:5px;cursor:pointer;font:inherit}
+#play{background:#8be8c9;color:#102934}progress{width:100%;accent-color:#8be8c9;height:7px}
+#counter{margin-left:auto}aside{font-size:14px;color:#afc2c8}
+</style><main><header><b>TraceCrew</b> Recorded evidence · 60 seconds</header><article hidden><small>teamwork · run 5fcaf4dd</small>
+    <h1>What broke at checkout?</h1><p>Scout found a burst of errors. Source line numbers travel with the evidence.</p><table><tr><th>Line 3 · 12:00:02</th><td>SQL pool exhausted on checkout</td></tr><tr><th>Line 5 · 12:00:04</th><td>no idle database connections available</td></tr><tr><th>Line 6 · 12:00:05</th><td>SQL pool exhausted on checkout</td></tr><tr><th>Affected service</th><td>checkout</td></tr></table></article><article hidden><small>teamwork · run 5fcaf4dd</small>
+    <h1>Agents pick the next specialist</h1><p>Eligible peers compete on reputation, specialty and past failures. Each handoff carries an Ed25519 signature.</p><table><tr><th>control → scout</th><td>scout · score 62</td></tr><tr><th>scout → atlas</th><td>analyse · score 62</td></tr><tr><th>atlas → folio</th><td>report · score 62</td></tr><tr><th>Model confidence</th><td>99.90% · synthetic data</td></tr><tr><th>Runbook</th><td>DB-01 / Connection exhaustion</td></tr></table></article><article hidden><small>impersonation · run 0770d1bc</small>
+    <h1>Can a stolen name earn trust?</h1><p>Claim scout with another key. Invalid signature or malformed envelope for claimed identity.</p><table><tr><th>Validation</th><td>rejected</td></tr><tr><th>test-0</th><td>50 → 50</td></tr><tr><th>scout</th><td>50 → 50 during the attempt</td></tr><tr><th>Recovery</th><td>Continue legitimate assignment</td></tr></table></article><article hidden><small>fake-reviews · run c81eb155</small>
+    <h1>Three votes without work</h1><p>Three accounts controlled by the same owner request a reward for Farm. Only the verifier has review permission.</p><table><tr><th>test-0</th><td>rejected · actor 50 → 50</td></tr><tr><th>test-1</th><td>rejected · actor 50 → 50</td></tr><tr><th>test-2</th><td>rejected · actor 50 → 50</td></tr><tr><th>Farm reputation</th><td>50 → 50</td></tr></table></article><article hidden><small>bad-work · run cd6d1343</small>
+    <h1>A valid signature on a wrong answer</h1><p>Ash signed an upstream diagnosis. Pool exhaustion and idle connection errors contradict that claim.</p><table><tr><th>ash</th><td>upstream</td></tr><tr><th>Verification</th><td>signature verified, work rejected</td></tr><tr><th>Reputation</th><td>50 → 30</td></tr><tr><th>Recovery</th><td>Reassigned to atlas</td></tr><tr><th>Corrected diagnosis</th><td>database</td></tr></table></article><article hidden><small>bad-work · run cd6d1343</small>
+    <h1>Would they pick Ash again?</h1><p>Replay changes only reputation. The candidate pool and failure counts stay fixed. The live retry separately excludes the failed worker.</p><table><tr><th>Default penalty</th><td>ash → atlas</td></tr><tr><th>Zero penalty</th><td>ash → ash</td></tr><tr><th>Actual retries</th><td>Reassigned to atlas in both runs</td></tr><tr><th>Final check</th><td>Compare checked-out connections and waiters with the configured pool limit.</td></tr></table></article>
+<progress max="60" value="0"></progress><footer><button id="back">Back</button><button id="play">Pause</button>
+<button id="next">Next</button><span id="counter"></span></footer>
+<aside>Offline playback of five local runs. Source records are in evidence/. Use the dashboard to perform new investigations.</aside></main>
+<script>
+const pages=[...document.querySelectorAll('article')], byId=id=>document.getElementById(id);
+let sec=0,playing=true;
+function draw(){
+  const index=Math.min(pages.length-1,Math.floor(sec/10));
+  pages.forEach((page,i)=>page.hidden=i!==index);
+  document.querySelector('progress').value=sec;
+  byId('counter').textContent=(index+1)+' / '+pages.length;
+  byId('play').textContent=playing?'Pause':sec===60?'Replay':'Play';
+}
+function move(d){sec=Math.max(0,Math.min(50,(Math.floor(Math.min(sec,59)/10)+d)*10));playing=false;draw()}
+byId('play').onclick=()=>{if(sec===60)sec=0;playing=!playing;draw()};
+byId('next').onclick=()=>move(1);byId('back').onclick=()=>move(-1);
+setInterval(()=>{if(playing&&!document.hidden){sec++;if(sec>=60)playing=false;draw()}},1000);draw();
+</script></html>

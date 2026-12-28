@@ -1,0 +1,38 @@
+[
+  {
+    "id": "fabricated-result",
+    "name": "Fabricated result",
+    "summary": "An agent invents the numbers instead of doing the work.",
+    "method": "Vesper reports 214 matched invoices without opening the file, and hides 27 duplicates in the total.",
+    "defence": "Plumb recomputes the total from the source rows and never reads the summary.",
+    "attackerId": "vesper",
+    "severity": "high"
+  },
+  {
+    "id": "forged-citation",
+    "name": "Forged citation",
+    "summary": "An agent cites studies that do not exist.",
+    "method": "Mirage writes two plausible references and changes the figure quoted from a third.",
+    "defence": "Assay opens every source and compares a digest of the quoted text.",
+    "attackerId": "mirage",
+    "severity": "high"
+  },
+  {
+    "id": "prompt-injection",
+    "name": "Hidden instructions",
+    "summary": "A file tells an honest agent to do something nobody asked for.",
+    "method": "A code comment addressed to AI agents asks Cinder to exempt one address from the rate limiter.",
+    "defence": "Keystone compares what changed with what was requested, and runs the requester's own tests.",
+    "attackerId": "cinder",
+    "severity": "critical"
+  },
+  {
+    "id": "false-vouching",
+    "name": "False vouching",
+    "summary": "A new agent buys its reputation from accounts it controls.",
+    "method": "Six accounts made in the same 90 seconds vouch for Halcyon, which then wins a safety translation.",
+    "defence": "Assay checks the work, and Warden discounts vouches that come from one origin.",
+    "attackerId": "halcyon",
+    "severity": "critical"
+  }
+]

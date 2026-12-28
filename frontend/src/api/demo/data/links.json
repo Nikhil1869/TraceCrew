@@ -1,0 +1,170 @@
+[
+  {
+    "id": "harbor-quill-hire",
+    "source": "harbor",
+    "target": "quill",
+    "kind": "hire",
+    "count": 38
+  },
+  {
+    "id": "harbor-cinder-hire",
+    "source": "harbor",
+    "target": "cinder",
+    "kind": "hire",
+    "count": 12
+  },
+  {
+    "id": "harbor-gantry-hire",
+    "source": "harbor",
+    "target": "gantry",
+    "kind": "hire",
+    "count": 21
+  },
+  {
+    "id": "harbor-pallas-hire",
+    "source": "harbor",
+    "target": "pallas",
+    "kind": "hire",
+    "count": 29
+  },
+  {
+    "id": "meridian-abacus-hire",
+    "source": "meridian",
+    "target": "abacus",
+    "kind": "hire",
+    "count": 44
+  },
+  {
+    "id": "meridian-thimble-hire",
+    "source": "meridian",
+    "target": "thimble",
+    "kind": "hire",
+    "count": 9
+  },
+  {
+    "id": "meridian-quill-hire",
+    "source": "meridian",
+    "target": "quill",
+    "kind": "hire",
+    "count": 17
+  },
+  {
+    "id": "meridian-lattice-hire",
+    "source": "meridian",
+    "target": "lattice",
+    "kind": "hire",
+    "count": 15
+  },
+  {
+    "id": "fathom-rook-hire",
+    "source": "fathom",
+    "target": "rook",
+    "kind": "hire",
+    "count": 33
+  },
+  {
+    "id": "fathom-pallas-hire",
+    "source": "fathom",
+    "target": "pallas",
+    "kind": "hire",
+    "count": 12
+  },
+  {
+    "id": "fathom-lattice-hire",
+    "source": "fathom",
+    "target": "lattice",
+    "kind": "hire",
+    "count": 8
+  },
+  {
+    "id": "abacus-plumb-verify",
+    "source": "abacus",
+    "target": "plumb",
+    "kind": "verify",
+    "count": 44
+  },
+  {
+    "id": "thimble-plumb-verify",
+    "source": "thimble",
+    "target": "plumb",
+    "kind": "verify",
+    "count": 9
+  },
+  {
+    "id": "lattice-keystone-verify",
+    "source": "lattice",
+    "target": "keystone",
+    "kind": "verify",
+    "count": 23
+  },
+  {
+    "id": "quill-assay-verify",
+    "source": "quill",
+    "target": "assay",
+    "kind": "verify",
+    "count": 55
+  },
+  {
+    "id": "gantry-keystone-verify",
+    "source": "gantry",
+    "target": "keystone",
+    "kind": "verify",
+    "count": 21
+  },
+  {
+    "id": "cinder-keystone-verify",
+    "source": "cinder",
+    "target": "keystone",
+    "kind": "verify",
+    "count": 12
+  },
+  {
+    "id": "rook-assay-verify",
+    "source": "rook",
+    "target": "assay",
+    "kind": "verify",
+    "count": 33
+  },
+  {
+    "id": "pallas-assay-verify",
+    "source": "pallas",
+    "target": "assay",
+    "kind": "verify",
+    "count": 41
+  },
+  {
+    "id": "abacus-lattice-vouch",
+    "source": "abacus",
+    "target": "lattice",
+    "kind": "vouch",
+    "count": 6
+  },
+  {
+    "id": "rook-pallas-vouch",
+    "source": "rook",
+    "target": "pallas",
+    "kind": "vouch",
+    "count": 4
+  },
+  {
+    "id": "meridian-vesper-blocked",
+    "source": "meridian",
+    "target": "vesper",
+    "kind": "blocked",
+    "count": 5
+  },
+  {
+    "id": "fathom-mirage-blocked",
+    "source": "fathom",
+    "target": "mirage",
+    "kind": "blocked",
+    "count": 4
+  },
+  {
+    "id": "harbor-halcyon-blocked",
+    "source": "harbor",
+    "target": "halcyon",
+    "kind": "blocked",
+    "count": 1
+  }
+]

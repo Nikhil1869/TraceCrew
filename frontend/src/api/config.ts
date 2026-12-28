@@ -1,0 +1,8 @@
+const env = import.meta.env;
+
+/** Set by VITE_DATA_MODE. Anything other than "api" means demo. */
+export const DATA_MODE: "demo" | "api" = env.PROD || env.VITE_DATA_MODE === "api" ? "api" : "demo";
+export const API_BASE_URL = (env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
+export const LIVE_TRANSPORT: "sse" | "poll" = env.VITE_LIVE_TRANSPORT === "poll" ? "poll" : "sse";
+export const REQUEST_TIMEOUT_MS = 15_000;
+export const POLL_INTERVAL_MS = 3_000;

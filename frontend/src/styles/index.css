@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource/commit-mono/400.css";
+@import "@xyflow/react/dist/base.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * TraceCrew looks like a circuit board. Agents are components, work travels
+ * along traces, and a rejected job is a trace that gets cut and rerouted.
+ * Gold means work in motion, green means verified, red means faulty.
+ */
+:root {
+  color-scheme: light;
+  --background: #f3f1f5;
+  --card: #fcfbfd;
+  --raised: #ffffff;
+  --foreground: #231b2c;
+  --muted: #e9e5ed;
+  --muted-foreground: #655a72;
+  --border: #d9d3e0;
+  --line: #c4bccd;
+  --trace: #8a6107;
+  --trace-fill: #d79e2b;
+  --pass: #0f7455;
+  --fault: #bd301f;
+  --primary: #2c2138;
+  --primary-foreground: #fcfbfd;
+  --ring: #8a6107;
+}
+.dark {
+  color-scheme: dark;
+  --background: #17131c;
+  --card: #1d1824;
+  --raised: #251f2e;
+  --foreground: #ece7f0;
+  --muted: #2a2334;
+  --muted-foreground: #a79cb4;
+  --border: #332b3f;
+  --line: #473c56;
+  --trace: #e6b450;
+  --trace-fill: #e6b450;
+  --pass: #54c79d;
+  --fault: #f47a63;
+  --primary: #ece7f0;
+  --primary-foreground: #1d1824;
+  --ring: #e6b450;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-raised: var(--raised);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-line: var(--line);
+  --color-trace: var(--trace);
+  --color-trace-fill: var(--trace-fill);
+  --color-pass: var(--pass);
+  --color-fault: var(--fault);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ring: var(--ring);
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Commit Mono", ui-monospace, monospace;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  html { scrollbar-color: var(--line) transparent; }
+  body {
+    @apply bg-background text-foreground font-sans text-sm antialiased;
+    font-optical-sizing: auto;
+  }
+  h1, h2, h3 { font-stretch: 108%; letter-spacing: -0.01em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button:not(:disabled), [role="button"]:not([aria-disabled="true"]) { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  ::selection { background: color-mix(in oklab, var(--trace-fill) 35%, transparent); }
+}
+
+@layer utilities {
+  .num { font-variant-numeric: tabular-nums; }
+  .narrow { font-stretch: 88%; }
+  .hatch {
+    background-image: repeating-linear-gradient(135deg, color-mix(in oklab, var(--fault) 16%, transparent) 0 2px, transparent 2px 8px);
+  }
+}
+
+.react-flow { --xy-background-color: transparent; }
+.react-flow__node { cursor: pointer; border-radius: 8px; }
+.react-flow__node:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+
+@keyframes row-in { from { opacity: 0; transform: translateY(-6px); } }
+.row-in { animation: row-in 240ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+  .packet { display: none; }
+}
+@media print {
+  [data-print="hide"] { display: none !important; }
+  html.dark { --background: #fff; --card: #fff; --raised: #fff; --foreground: #111; --muted-foreground: #444; --border: #ccc; }
+}

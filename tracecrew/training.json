@@ -1,0 +1,32 @@
+{
+  "database": [
+    "sql connection pool exhausted waiting for free connection",
+    "postgres too many clients remaining connection slots reserved",
+    "database pool acquire failed no idle connections",
+    "db max connections reached pool saturated",
+    "sql checkout timeout waiting for database connection",
+    "could not acquire pooled connection limit exceeded",
+    "database pool exhausted active clients at capacity",
+    "postgres refused connection too many open sessions"
+  ],
+  "upstream": [
+    "upstream request timeout gateway returned 504",
+    "http client deadline exceeded calling remote service",
+    "gateway timeout upstream response too slow",
+    "rpc deadline exceeded awaiting upstream headers",
+    "proxy read timeout from remote endpoint",
+    "upstream timed out waiting for response",
+    "gateway 504 after slow api request",
+    "rpc request failed remote service unavailable timeout"
+  ],
+  "memory": [
+    "worker out of memory oom killed",
+    "heap allocation failed memory limit reached",
+    "container oomkilled rss above memory budget",
+    "fatal heap exhausted garbage collection pressure",
+    "process killed by oom memory pressure",
+    "unable to allocate heap bytes allocation failed",
+    "resident memory high rss growing allocation failure",
+    "runtime out of memory heap overflow"
+  ]
+}

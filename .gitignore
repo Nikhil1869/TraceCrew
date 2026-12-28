@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+*.zip
+*.db*
+*.sqlite*
+.env*
+.verify*/
+.ruff_cache/
+!.env.example
+node_modules/
+frontend/dist/
+*.tsbuildinfo

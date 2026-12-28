@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TraceCrew · Incident console</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar"><strong>TraceCrew</strong><span>Incident console</span><small id="connection">Connecting…</small></div></header>
+<main class="wrap">
+<section class="controls">
+  <div class="row">
+    <label for="incident">Incident</label>
+    <select id="incident">
+      <option value="database">Database connection exhaustion</option>
+      <option value="upstream">Upstream timeouts</option>
+      <option value="memory">Memory pressure</option>
+      <option value="ambiguous">Conflicting indicators</option>
+      <option value="weak">Weak evidence</option>
+      <option value="unknown">Unknown incident</option>
+    </select>
+    <button class="primary" id="run">Run investigation</button>
+    <button id="stop" disabled>Emergency stop</button>
+  </div>
+  <div class="row">
+    <b>Isolated tests</b>
+    <button data-case="impersonation">Impersonation</button>
+    <button data-case="fake-reviews">Fake reviews</button>
+    <button data-case="bad-work">Bad work</button>
+  </div>
+  <p id="error" role="alert"></p>
+</section>
+<div class="row task">
+  <label for="tasks">Investigation</label><select id="tasks" disabled><option>No runs yet</option></select>
+  <span id="status" role="status"></span>
+  <a id="export" hidden>Download JSON ↓</a>
+</div>
+<div class="columns">
+  <div>
+    <section><h2>Execution timeline</h2>
+      <p id="assignment">Run an investigation to see signed handoffs and verification.</p>
+      <div id="timeline"></div>
+    </section>
+  </div>
+  <div>
+    <section id="audit" hidden><h2>Test evidence</h2><div id="attempts"></div></section>
+    <section id="replay" hidden><h2>Decision replay</h2><div id="comparison"></div></section>
+    <section><h2>Incident report</h2><div id="report">Waiting for a verified diagnosis.</div></section>
+    <section><h2>Agent registry</h2><small id="scope"></small>
+      <div id="agents"></div><details><summary>Trust policy</summary><pre id="policy"></pre></details>
+    </section>
+  </div>
+</div>
+</main>
+</body>
+</html>
