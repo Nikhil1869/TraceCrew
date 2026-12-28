@@ -1,6 +1,6 @@
 const env = import.meta.env;
 
-/** Set by VITE_DATA_MODE. Anything other than "api" means demo. */
+/** Production always connects to the bundled engine. Development defaults to sample data. */
 export const DATA_MODE: "demo" | "api" = env.PROD || env.VITE_DATA_MODE === "api" ? "api" : "demo";
 export const API_BASE_URL = (env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
 export const LIVE_TRANSPORT: "sse" | "poll" = env.VITE_LIVE_TRANSPORT === "poll" ? "poll" : "sse";

@@ -203,6 +203,7 @@ def build_app(policy: Policy = Policy(), delay: float = 1.5, *,
         return page(request)
 
     @app.get("/healthz")
+    @app.head("/healthz", include_in_schema=False)
     def health():
         return {"status": "ok", "frontend": "react" if frontend else "classic"}
 

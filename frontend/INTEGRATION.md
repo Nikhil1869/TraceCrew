@@ -1,5 +1,12 @@
 # Connecting your FastAPI backend
 
+The production build uses the sibling TraceCrew FastAPI server through
+`src/api/live.ts` and `src/api/engine-api.ts`. It talks to relative same-origin
+routes and uses polling. Serve it with `python -m tracecrew serve --bundled`
+from the repo root. For Vite development pointed at the local engine, set
+`VITE_DATA_MODE=api` and `DEV_PROXY_TARGET=http://127.0.0.1:8000`. The routes
+below document the original frontend contract and its sample-data implementation.
+
 The frontend runs on bundled sample data until you tell it otherwise. Switching to your backend is an environment change, with no code edits if your routes and JSON match this document.
 
 > The files in `src/api/demo/data` and the shapes below are **stand-ins** written for this build, not your real sample responses. Section 5 explains how to adapt either side.

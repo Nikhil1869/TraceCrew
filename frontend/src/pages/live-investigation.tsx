@@ -79,7 +79,7 @@ export default function LiveInvestigation({ discovery = false }: { discovery?: b
       <select id="investigation-select" value={id ?? ""} onChange={e => void navigate(`/recovery/${e.target.value}`)}
         className="max-w-full rounded-md border bg-background px-2 py-1.5 text-sm">
         {jobs.map(j => <option key={j.id} value={j.id}>{SCENARIOS.find(([s]) => s === j.scenario)?.[1] ?? title(j.incident)}
-          {" · "}{j.id.slice(0, 6)}{" · "}{STATUS[j.status]}</option>)}
+          {" · "}{j.id.slice(0, 6)}{" · "}{STATUS[job.data?.id === j.id ? job.data.status : j.status]}</option>)}
       </select>
       {job.data?.status === "running" && <Button variant="destructive" disabled={stop.isPending}
         onClick={() => stop.mutate(job.data!.id)}><OctagonPause /> Emergency stop</Button>}
