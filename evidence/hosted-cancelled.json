@@ -1,0 +1,438 @@
+{
+  "id": "d5b272b5fc6a4c0cbce3d8a2eecfcc49",
+  "incident": "memory",
+  "scenario": null,
+  "logs": [
+    "12:00:00 INFO auth health check passed",
+    "12:00:01 INFO indexer request received",
+    "12:00:02 ERROR indexer container OOMKilled under pressure",
+    "12:00:03 INFO monitor heartbeat ok",
+    "12:00:04 ERROR indexer heap allocation failed with rising RSS",
+    "12:00:05 ERROR indexer container OOMKilled under pressure"
+  ],
+  "status": "cancelled",
+  "assignment": null,
+  "report": null,
+  "attempts": [],
+  "replays": [],
+  "excluded": [],
+  "reason": "Operator stop acknowledged",
+  "events": [
+    {
+      "seq": 18,
+      "time": "2026-12-28T13:19:12.749553+00:00",
+      "kind": "start",
+      "incident": "memory",
+      "scenario": null
+    },
+    {
+      "seq": 19,
+      "time": "2026-12-28T13:19:12.749873+00:00",
+      "kind": "discovery",
+      "delegator": "control",
+      "stage": "scout",
+      "specialty": "general",
+      "candidates": [
+        {
+          "agent": "scout",
+          "reputation": 55,
+          "bonus": 12,
+          "failure_cost": 0,
+          "reasons": [],
+          "score": 67
+        },
+        {
+          "agent": "atlas",
+          "reputation": 55,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability scout",
+            "missing permission submit:scout",
+            "cannot delegate analyse"
+          ],
+          "score": null
+        },
+        {
+          "agent": "birch",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability scout",
+            "missing permission submit:scout",
+            "cannot delegate analyse"
+          ],
+          "score": null
+        },
+        {
+          "agent": "cirrus",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability scout",
+            "missing permission submit:scout",
+            "cannot delegate analyse"
+          ],
+          "score": null
+        },
+        {
+          "agent": "control",
+          "reputation": 50,
+          "bonus": 12,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability scout",
+            "missing permission submit:scout",
+            "cannot delegate analyse"
+          ],
+          "score": null
+        },
+        {
+          "agent": "delta",
+          "reputation": 50,
+          "bonus": 12,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability scout",
+            "missing permission submit:scout",
+            "cannot delegate analyse"
+          ],
+          "score": null
+        },
+        {
+          "agent": "echo",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability scout",
+            "missing permission submit:scout",
+            "cannot delegate analyse",
+            "offline"
+          ],
+          "score": null
+        },
+        {
+          "agent": "folio",
+          "reputation": 55,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability scout",
+            "missing permission submit:scout",
+            "cannot delegate analyse"
+          ],
+          "score": null
+        },
+        {
+          "agent": "guide",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability scout",
+            "missing permission submit:scout",
+            "cannot delegate analyse"
+          ],
+          "score": null
+        },
+        {
+          "agent": "helix",
+          "reputation": 50,
+          "bonus": 0,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability scout",
+            "missing permission submit:scout",
+            "cannot delegate analyse"
+          ],
+          "score": null
+        },
+        {
+          "agent": "judge",
+          "reputation": 50,
+          "bonus": 12,
+          "failure_cost": 0,
+          "reasons": [
+            "missing capability scout",
+            "missing permission submit:scout",
+            "cannot delegate analyse"
+          ],
+          "score": null
+        }
+      ],
+      "selected": "scout",
+      "reason": "scout leads eligible partners with 67 (reputation + specialty bonus - failure cost, ties by ID)"
+    },
+    {
+      "seq": 20,
+      "time": "2026-12-28T13:19:12.750305+00:00",
+      "kind": "assigned",
+      "packet": {
+        "body": {
+          "task": "d5b272b5fc6a4c0cbce3d8a2eecfcc49",
+          "stage": "scout",
+          "attempt": 1,
+          "kind": "delegate",
+          "sender": "control",
+          "recipient": "scout",
+          "input_digest": "6068e0229cabe1c3d0165845786f09850c16eb38407fa29039c394ded33fbe8f",
+          "payload": {
+            "logs": [
+              "12:00:00 INFO auth health check passed",
+              "12:00:01 INFO indexer request received",
+              "12:00:02 ERROR indexer container OOMKilled under pressure",
+              "12:00:03 INFO monitor heartbeat ok",
+              "12:00:04 ERROR indexer heap allocation failed with rising RSS",
+              "12:00:05 ERROR indexer container OOMKilled under pressure"
+            ]
+          },
+          "nonce": "ee9a8074e0404c44a99f248f448965f1"
+        },
+        "signature": "2ed0976c02548b591d3cbab4061f6612283bb517b0bfadc21e60291fe7d3b7c6720e7a5d98ff0b3f5890d994b8fd16803e52977b507f1b661b457a8b33193200"
+      },
+      "agent": "scout",
+      "stage": "scout",
+      "attempt": 1
+    },
+    {
+      "seq": 21,
+      "time": "2026-12-28T13:19:13.026086+00:00",
+      "kind": "cancelled",
+      "reason": "Operator stop acknowledged"
+    }
+  ],
+  "ledger": [],
+  "agents": [
+    {
+      "id": "atlas",
+      "name": "Atlas",
+      "owner": "Cobalt Data",
+      "capabilities": [
+        "analyse"
+      ],
+      "permissions": [
+        "submit:analyse",
+        "delegate:report"
+      ],
+      "specialty": "database",
+      "available": true,
+      "public": "59e39232a8bf115f44e65123eaecfc1ea2f936ab1609b5defbacd7bbda594de3",
+      "reputation": 55,
+      "fingerprint": "466a161f20f8a8baaee54b7fe93639120a06065c61cec94c4aaa32bae6373d2f",
+      "failures": 0,
+      "completed": 1
+    },
+    {
+      "id": "birch",
+      "name": "Birch",
+      "owner": "Fjord Compute",
+      "capabilities": [
+        "analyse"
+      ],
+      "permissions": [
+        "submit:analyse",
+        "delegate:report"
+      ],
+      "specialty": "memory",
+      "available": true,
+      "public": "257fc11d973e55f951fa361375bdb19fd0427ac91839fcfbdbd56db4554875c6",
+      "reputation": 50,
+      "fingerprint": "c643b7a6ecbbeb40717f46ef9599ef553dc38087cb1fcec6d9ab6d003f212b5f",
+      "failures": 0,
+      "completed": 0
+    },
+    {
+      "id": "cirrus",
+      "name": "Cirrus",
+      "owner": "Cloudline",
+      "capabilities": [
+        "analyse"
+      ],
+      "permissions": [
+        "submit:analyse",
+        "delegate:report"
+      ],
+      "specialty": "upstream",
+      "available": true,
+      "public": "a0bb4aa3b387360e202054342e1867521f3cc7f2fb58efe81696ab88c51b8f68",
+      "reputation": 50,
+      "fingerprint": "561e33af160f4e804b35ff5f8b6480ab187c8fb64960345f91fe719312e5f06e",
+      "failures": 0,
+      "completed": 0
+    },
+    {
+      "id": "control",
+      "name": "Coordinator",
+      "owner": "Cedar Ops",
+      "capabilities": [
+        "coordinate"
+      ],
+      "permissions": [
+        "delegate:scout"
+      ],
+      "specialty": "general",
+      "available": true,
+      "public": "fb47a620fef932ca047e8f01a4070b5a345662ba046a4e53f497337231c0eb38",
+      "reputation": 50,
+      "fingerprint": "cda2a9c27eb39ad2a40ba6a9de163c2d2165a3fb5c440b4484c01f1fc92b621f",
+      "failures": 0,
+      "completed": 0
+    },
+    {
+      "id": "delta",
+      "name": "Delta",
+      "owner": "Amber Labs",
+      "capabilities": [
+        "analyse"
+      ],
+      "permissions": [
+        "submit:analyse",
+        "delegate:report"
+      ],
+      "specialty": "general",
+      "available": true,
+      "public": "162f7cdbcece3632c500a63966f1047cc7924ff6b7be6713a3fe7916c4aefb78",
+      "reputation": 50,
+      "fingerprint": "c88aadc5a49d477cb33d90720f216903c110313e0bf40ff5e58959d10863a87f",
+      "failures": 0,
+      "completed": 0
+    },
+    {
+      "id": "echo",
+      "name": "Echo",
+      "owner": "Vale Systems",
+      "capabilities": [
+        "analyse"
+      ],
+      "permissions": [
+        "submit:analyse",
+        "delegate:report"
+      ],
+      "specialty": "database",
+      "available": false,
+      "public": "a8fff5dcc8a386bc7c5121f67ee74195f359b05639b0ee45c8a1af18c6c8d40b",
+      "reputation": 50,
+      "fingerprint": "641e615b6382fd075734c2021b6e1fb7579ae8fa5fb06cfb8599b19dcb4d6c86",
+      "failures": 0,
+      "completed": 0
+    },
+    {
+      "id": "folio",
+      "name": "Folio",
+      "owner": "Citrus DBA",
+      "capabilities": [
+        "report"
+      ],
+      "permissions": [
+        "submit:report"
+      ],
+      "specialty": "database",
+      "available": true,
+      "public": "9511a1b64898e718f092b91ef097335662be60d19010f0329e773dcda45041b1",
+      "reputation": 55,
+      "fingerprint": "dcabfa983f741187771341db01482dabd295eac29e6403918c7bfd8eb526b01c",
+      "failures": 0,
+      "completed": 1
+    },
+    {
+      "id": "guide",
+      "name": "Guide",
+      "owner": "Maple SRE",
+      "capabilities": [
+        "report"
+      ],
+      "permissions": [
+        "submit:report"
+      ],
+      "specialty": "upstream",
+      "available": true,
+      "public": "948b0a9e776a51489cfb4bdd4c44f513c4317525443a6f4d781b50433763e731",
+      "reputation": 50,
+      "fingerprint": "25d5bd428014ca7c8d9aca2a4ab0ffc9211ed792934a423527648230cefe9bb9",
+      "failures": 0,
+      "completed": 0
+    },
+    {
+      "id": "helix",
+      "name": "Helix",
+      "owner": "Lime Runtime",
+      "capabilities": [
+        "report"
+      ],
+      "permissions": [
+        "submit:report"
+      ],
+      "specialty": "memory",
+      "available": true,
+      "public": "f2d3383d813960c377bf23846b576d075a22ea59617e045cf491758e62c4d4b3",
+      "reputation": 50,
+      "fingerprint": "a50ab8cc11348ad53e39f8dd237c06f381261112dc7ac4c431d9704af17513dd",
+      "failures": 0,
+      "completed": 0
+    },
+    {
+      "id": "judge",
+      "name": "Verifier",
+      "owner": "Elm Assurance",
+      "capabilities": [
+        "verify"
+      ],
+      "permissions": [
+        "review"
+      ],
+      "specialty": "general",
+      "available": true,
+      "public": "f0665e7b2c90b655a5f1efc791e8f8f8e1d71583277bc2191309fd1fd27d581c",
+      "reputation": 50,
+      "fingerprint": "927d8ce7e2b89812045f8260c5f53ce05463f68c1424b34dd55397c5494007d6",
+      "failures": 0,
+      "completed": 0
+    },
+    {
+      "id": "scout",
+      "name": "Scout",
+      "owner": "Pine Observability",
+      "capabilities": [
+        "scout"
+      ],
+      "permissions": [
+        "submit:scout",
+        "delegate:analyse"
+      ],
+      "specialty": "general",
+      "available": true,
+      "public": "b414451bacda8373861bff6e63a76ce589a0af50d3f4d732e16ab049a28d3acf",
+      "reputation": 55,
+      "fingerprint": "53c9a5cd2ca8aca5aa445be7b88a914620cce97f9f84dda8101dc4ecb229d84a",
+      "failures": 0,
+      "completed": 1
+    }
+  ],
+  "policy": {
+    "minimum": 0,
+    "maximum": 100,
+    "initial": 50,
+    "eligible": 20,
+    "reward": 5,
+    "penalty": 20,
+    "specialty_bonus": 12,
+    "failure_cost": 3,
+    "retries": 2,
+    "confidence": 0.85
+  },
+  "seal": {
+    "body": {
+      "sender": "control",
+      "recipient": "operator",
+      "task": "d5b272b5fc6a4c0cbce3d8a2eecfcc49",
+      "stage": "archive",
+      "kind": "seal",
+      "digest": "084d7129c60ee979647ec339350e38b2a59800faa1b10e5e18fd5916ff4bea4e",
+      "nonce": "f5a36627189b4466b52561e47e9d8078"
+    },
+    "signature": "9288626322401623793d287e98109ddb525ecd350438879b274d6a15e61cd1b4b9586b6b0d80b66141c4145d14158259d33029ac8107c8211ff87053fec6050f"
+  }
+}

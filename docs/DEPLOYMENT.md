@@ -2,6 +2,8 @@
 
 The bundled build serves the React dashboard and FastAPI on one HTTPS origin. Runtime state remains in one process and one replica. Deployment needs no model download, API secret, database service or judge login.
 
+[Open the verified deployment](https://tracecrew.onrender.com/) · [Verification results](DEPLOYMENT_VERIFICATION.md)
+
 ## Judges
 
 Open the service root. Choose **Run investigation** to run Scout, Atlas and Folio on the database fixture. Choose other incidents for different specialists. Network shows profiles and real signed handoff relationships. Discovery and Decisions expose the rankings and audit trail.
@@ -33,4 +35,4 @@ On a hosting service with managed HTTPS set `TRACECREW_PUBLIC_ORIGIN` to the exa
 
 ## License information
 
-The source resides in a private repository for hackathon review. The repository owner retains rights to the original source and supplied frontend. No public redistribution grant was requested. Runtime dependency metadata is in the Python package metadata and frontend npm lockfile. The deployed frontend uses React, Vite, Radix UI, React Flow and other packages with their respective upstream licenses. Bundled Archivo and Commit Mono fonts are distributed under the SIL Open Font License.
+The repository owner retains rights to the original source and supplied frontend for hackathon review. Runtime dependency metadata is in the Python package metadata and frontend npm lockfile. The deployed frontend uses React, Vite, Radix UI, React Flow and other packages with their respective upstream licenses. The ZIP includes the font licenses for [Archivo](licenses/Archivo.txt) and [Commit Mono](licenses/Commit-Mono.txt).

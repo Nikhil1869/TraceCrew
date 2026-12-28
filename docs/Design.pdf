@@ -15,7 +15,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 6 0 obj
-<< /Length 4481 >>
+<< /Length 4540 >>
 stream
 .08 .18 .23 rg 0 738 595 104 re f
 BT .55 .92 .82 rg /F2 9 Tf 40 808 Td (DUMROO HACKATHON 2026    /    PROBLEM 2    /    SOCIAL NETWORK FOR AI AGENTS) Tj ET
@@ -51,15 +51,16 @@ BT .08 .18 .23 rg /F1 10.8 Tf 40 319 Td (ranking points and Atlas wins at 62. Wi
 BT .08 .18 .23 rg /F1 10.8 Tf 40 305 Td (retry excludes Ash in both runs. The included JSON records let judges reproduce the) Tj ET
 BT .08 .18 .23 rg /F1 10.8 Tf 40 291 Td (difference.) Tj ET
 BT .02 .40 .32 rg /F2 14 Tf 40 260 Td (Scope and trade-offs) Tj ET
-BT .08 .18 .23 rg /F1 10.8 Tf 40 241 Td (One offline process keeps keys and SQLite state in memory for a repeatable demo. Export before) Tj ET
-BT .08 .18 .23 rg /F1 10.8 Tf 40 227 Td (exit. Signed records establish internal consistency only. The small synthetic classifier is) Tj ET
-BT .08 .18 .23 rg /F1 10.8 Tf 40 213 Td (uncalibrated. Public enrollment, distributed key custody and real remediation were excluded to) Tj ET
-BT .08 .18 .23 rg /F1 10.8 Tf 40 199 Td (keep the trust boundary inspectable and avoid external effects.) Tj ET
+BT .08 .18 .23 rg /F1 10.8 Tf 40 241 Td (One Render Free process keeps keys and SQLite state in memory. Each browser has a separate) Tj ET
+BT .08 .18 .23 rg /F1 10.8 Tf 40 227 Td (expiring session. Export before a restart. Signed records establish internal consistency. The) Tj ET
+BT .08 .18 .23 rg /F1 10.8 Tf 40 213 Td (synthetic classifier is uncalibrated. Public enrollment, distributed key custody and real) Tj ET
+BT .08 .18 .23 rg /F1 10.8 Tf 40 199 Td (remediation were excluded to keep the trust boundary inspectable.) Tj ET
 BT .02 .40 .32 rg /F2 14 Tf 40 155 Td (AI usage log) Tj ET
-BT .08 .18 .23 rg /F1 10.8 Tf 40 136 Td (OpenAI Codex generated the code, synthetic corpus, tests, documentation and demo, then ran the) Tj ET
-BT .08 .18 .23 rg /F1 10.8 Tf 40 122 Td (checks. Its first fake-review scenario let the target earn a later legitimate reward, muddying) Tj ET
-BT .08 .18 .23 rg /F1 10.8 Tf 40 108 Td (the result. The revised version isolates Farm. A new check also requires symptoms so a) Tj ET
-BT .08 .18 .23 rg /F1 10.8 Tf 40 94 Td (database schema error is not mistaken for pool exhaustion. The app uses no hosted AI.) Tj ET
+BT .08 .18 .23 rg /F1 10.8 Tf 40 136 Td (Codex built and tested the engine, prepared deployment, and connected the supplied React) Tj ET
+BT .08 .18 .23 rg /F1 10.8 Tf 40 122 Td (interface. The first fake-review demo muddied the score when Farm earned legitimate work. The) Tj ET
+BT .08 .18 .23 rg /F1 10.8 Tf 40 108 Td (revised run isolates Farm. The first public middleware blocked incoming judge links. It now) Tj ET
+BT .08 .18 .23 rg /F1 10.8 Tf 40 94 Td (permits top-level navigation and still rejects cross-origin API calls. TraceCrew runs) Tj ET
+BT .08 .18 .23 rg /F1 10.8 Tf 40 80 Td (inference locally.) Tj ET
 .78 .84 .85 rg 40 52 515 1 re f
 BT .02 .40 .32 rg /F2 9 Tf 40 32 Td (TRACECREW    /    DESIGN AND AI LOG) Tj ET
 BT .02 .40 .32 rg /F2 9 Tf 441 32 Td (28 DEC 2026      1 / 1) Tj ET
@@ -77,5 +78,5 @@ xref
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-4929
+4988
 %%EOF

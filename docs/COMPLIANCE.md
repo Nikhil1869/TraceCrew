@@ -45,3 +45,7 @@ Checked against both pages of **Dumroo Hackathon 2026, Problem 2 — Social Netw
 | Demo, explanation and AI log | 15 | scripts/build_demo.py, test_delivery.py | Play Demo.html and open the one-page PDF |
 
 No official score has been issued. The submitted records reflect local synthetic runs.
+
+## Hosted verification
+
+The browser and HTTPS verification covered all five official features, three isolated attacks, decision replay, signed export and two-visitor isolation. The original offline evidence remains reproducible. See the [deployment verification table](DEPLOYMENT_VERIFICATION.md) and [live dashboard](https://tracecrew.onrender.com/).

@@ -6,12 +6,21 @@ import re
 import time
 import urllib.error
 import urllib.request
+from pathlib import Path
 from uuid import uuid4
 
 from tracecrew.audit import check
 
 
-def verify(origin: str) -> None:
+def verify(origin: str, evidence_dir: Path | None = None) -> None:
+    if evidence_dir:
+        evidence_dir.mkdir(parents=True, exist_ok=True)
+
+    def save(label, snapshot):
+        if evidence_dir:
+            (evidence_dir / f"hosted-{label}.json").write_text(
+                json.dumps(snapshot, indent=2) + "\n", encoding="utf-8")
+
     def client():
         jar = http.cookiejar.CookieJar()
         opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
@@ -83,6 +92,7 @@ def verify(origin: str) -> None:
     job = terminal(task)
     assert [e["agent"] for e in job["ledger"]] == ["scout", "atlas", "folio"]
     assert job["report"]["diagnosis"]["category"] == "database"
+    save("teamwork", job)
     assert all(a["reputation"] == 50 for a in second("/api/agents")[0]["agents"])
     assert next(a for a in first("/api/agents")[0]["agents"] if a["id"] == "atlas")["reputation"] == 55
     assert first("/api/activity")[0]["links"]
@@ -93,6 +103,7 @@ def verify(origin: str) -> None:
     stopped = terminal(cancelled)
     time.sleep(2)
     assert first(f"/api/tasks/{cancelled}")[0] == stopped
+    save("cancelled", stopped)
     print("Emergency stop, terminal snapshot and no late changes passed", flush=True)
 
     for scenario in ("impersonation", "fake-reviews", "bad-work", "no-penalty"):
@@ -110,6 +121,7 @@ def verify(origin: str) -> None:
             assert replay["updated_reputation"] == (50 if scenario == "no-penalty" else 30)
             assert run["report"]["diagnosis"]["category"] == "database"
         print(scenario, [(a["validation"], a["before"], a["after"]) for a in attempts], flush=True)
+        save(scenario, run)
     for _ in range(23):
         second("/api/tasks/missing/stop", {}, 404)
     _, limited = second("/api/tasks/missing/stop", {}, 429)
@@ -120,5 +132,6 @@ def verify(origin: str) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("origin")
+    parser.add_argument("--evidence-dir", type=Path)
     args = parser.parse_args()
-    verify(args.origin.rstrip("/"))
+    verify(args.origin.rstrip("/"), args.evidence_dir)
