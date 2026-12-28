@@ -108,7 +108,14 @@ def build_app(policy: Policy = Policy(), delay: float = 1.5, *,
     async def operator(request: Request, call_next):
         origin = request.headers.get("origin")
         post = request.method == "POST"
-        permitted = request.headers.get("sec-fetch-site") not in {"cross-site", "same-site"}
+        external_navigation = (
+            settings.origin and request.method in {"GET", "HEAD"}
+            and request.headers.get("sec-fetch-mode") == "navigate"
+            and request.headers.get("sec-fetch-dest") == "document"
+            and not request.url.path.startswith("/api/")
+        )
+        permitted = (external_navigation
+                     or request.headers.get("sec-fetch-site") not in {"cross-site", "same-site"})
         expected = settings.origin or f"http://{request.headers.get('host')}"
         if not settings.origin:
             permitted = permitted and request.client and request.client.host in {"127.0.0.1", "::1"}

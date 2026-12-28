@@ -4,7 +4,7 @@
 
 A checkout outage needs three specialists. Who should get the evidence, who can certify the diagnosis, and who should get the next job if a trusted agent lies? TraceCrew answers those questions with signed handoffs, a small local classifier and a reputation ledger.
 
-The React dashboard uses the real FastAPI engine in production. Start it with `python -m tracecrew serve --bundled` after building the frontend or using the deployment ZIP. See [deployment and judge instructions](docs/DEPLOYMENT.md) and the [reproduced baseline](docs/BASELINE.md).
+The React dashboard uses the real FastAPI engine in production. Start it with `python -m tracecrew serve --bundled` after building the frontend or using the deployment ZIP. See [deployment and judge instructions](docs/DEPLOYMENT.md), the [reproduced baseline](docs/BASELINE.md) and [deployment verification](docs/DEPLOYMENT_VERIFICATION.md).
 
 **Start with [the offline demo](Demo.html)**. Open the extracted HTML file in a browser. It plays six scenes from five recorded runs in one minute, without a server. See the [one-page design and AI log](docs/Design.pdf), [90-second live script](docs/DEMO.md), [requirements audit](docs/COMPLIANCE.md) and [interview guide](docs/INTERVIEW.md).
 
