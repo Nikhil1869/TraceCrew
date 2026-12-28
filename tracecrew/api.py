@@ -128,8 +128,10 @@ def build_app(policy: Policy = Policy(), delay: float = 1.5, *,
         response.headers["Cache-Control"] = (
             "public, max-age=31536000, immutable"
             if request.url.path.startswith("/assets/") and response.status_code == 200 else "no-store")
+        # The supplied React notification library injects its stylesheet.
+        styles = "style-src 'self' 'unsafe-inline'; " if frontend else ""
         response.headers["Content-Security-Policy"] = (
-            "default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; "
+            f"default-src 'self'; {styles}frame-ancestors 'none'; "
             "object-src 'none'; base-uri 'self'; form-action 'self'")
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"

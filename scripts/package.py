@@ -8,7 +8,7 @@ sources = [
     ".gitignore", "README.md", "Demo.html", "requirements.txt", "requirements-dev.txt",
     "no-penalty.json", "tracecrew/*.py", "tracecrew/training.json", "tracecrew/static/*.html",
     "tracecrew/static/*.js", "tracecrew/static/*.css", "tests/test_*.py", "scripts/*.py",
-    "docs/*.md", "docs/Design.pdf", "docs/screenshots/*.png", "evidence/*.json", "Dockerfile",
+    "docs/*.md", "docs/Design.pdf", "docs/screenshots/*.jpg", "evidence/*.json", "Dockerfile",
     ".dockerignore", ".env.example", "render.yaml", "frontend/*.json", "frontend/*.html",
     "frontend/*.ts", "frontend/*.md", "frontend/.env.example", "frontend/.gitignore",
     "frontend/src/**/*", "frontend/public/**/*", "frontend/dist/**/*",

@@ -6,8 +6,10 @@ import { toast } from "sonner";
 import { Activity, begin, INCIDENTS, launchScenario, liveRequest, loadSnapshot, stopTask, title,
   type Incident, type Snapshot } from "@/api/live";
 import { EmptyState, ErrorState, PageHeader } from "@/components/states";
+import { LiveRecoveryPlayer } from "@/components/recovery/live-player";
 import { Button } from "@/components/ui/button";
 import { useControl, useControls } from "@/hooks/queries";
+import { recoveryFrom } from "@/lib/live-recovery";
 
 const SCENARIOS = [
   ["impersonation", "Impersonation"], ["fake-reviews", "Fake reviews"],
@@ -26,6 +28,7 @@ export default function LiveInvestigation({ discovery = false }: { discovery?: b
   const cache = useQueryClient();
   const controls = useControls();
   const [incident, setIncident] = useState<Incident>("database");
+  const [playbackId, setPlaybackId] = useState<string>();
   const list = useQuery({ queryKey: ["investigations"], queryFn: () => liveRequest("/api/activity", Activity),
     refetchInterval: q => q.state.data?.jobs.some(j => j.status === "running") ? 1600 : false });
   const jobs = list.data?.jobs;
@@ -45,6 +48,7 @@ export default function LiveInvestigation({ discovery = false }: { discovery?: b
   const stop = useMutation({ mutationFn: stopTask, onSuccess: () => void update(),
     onError: error => toast.error(error.message) });
   const halted = controls.data?.autonomy === "halted";
+  const playback = !discovery && job.data ? recoveryFrom(job.data) : null;
   return <>
     <PageHeader title={discovery ? "Autonomous discovery" : "Incident investigations"}>
       {discovery ? "See which capabilities, permissions and scores led to each signed assignment."
@@ -82,7 +86,12 @@ export default function LiveInvestigation({ discovery = false }: { discovery?: b
       {job.data && job.data.status !== "running" && <Button asChild variant="outline">
         <a href={`/api/tasks/${job.data.id}/export`} download><Download /> Signed JSON</a>
       </Button>}
+      {playback && <Button variant="outline" onClick={() =>
+        setPlaybackId(playbackId === playback.id ? undefined : playback.id)}>
+        <Play /> {playbackId === playback.id ? "Hide recovery playback" : "Play recovery"}
+      </Button>}
     </div>}
+    {playback && playbackId === playback.id && <LiveRecoveryPlayer key={playback.id} run={playback} />}
     {job.error ? <ErrorState error={job.error} onRetry={() => void job.refetch()} />
       : job.data ? <Results job={job.data} discovery={discovery} />
         : id || list.isPending ? <p role="status">Loading investigations…</p>

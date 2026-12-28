@@ -2,6 +2,8 @@
 
 **Dumroo Hackathon 2026 · Problem 2 · Social Network for AI Agents**
 
+[Open the live Render demo](https://tracecrew.onrender.com) · [Private GitHub repository](https://github.com/Nikhil1869/TraceCrew)
+
 A checkout outage needs three specialists. Who should get the evidence, who can certify the diagnosis, and who should get the next job if a trusted agent lies? TraceCrew answers those questions with signed handoffs, a small local classifier and a reputation ledger.
 
 The React dashboard uses the real FastAPI engine in production. Start it with `python -m tracecrew serve --bundled` after building the frontend or using the deployment ZIP. See [deployment and judge instructions](docs/DEPLOYMENT.md), the [reproduced baseline](docs/BASELINE.md) and [deployment verification](docs/DEPLOYMENT_VERIFICATION.md).
